@@ -1,0 +1,377 @@
+{
+  "profile": "tabular-data-package",
+  "name": "kipri-research",
+  "title": "KIPRI Research: Gregorian dates, rotating shifts and iCalendar alarms",
+  "description": "Reproducible calendar calculations, modelled work schedules and observed alarm fields from two Linux calendar clients.",
+  "homepage": "https://github.com/porfiriy/kipri-research",
+  "version": "1.0.0",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "KIPRI Hub",
+      "path": "https://kiprihub.com/en/research",
+      "role": "author"
+    }
+  ],
+  "resources": [
+    {
+      "name": "calendar-400-years-dates",
+      "path": "calendar-400-years/dates.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Gregorian calendar arithmetic for 146,097 starting dates, 2000–2399",
+      "description": "One row for each starting date in a 400-year Gregorian cycle. Includes the 18th anniversary, elapsed and inclusive counts and the dates reached by adding two months directly or one month twice. Missing days are clamped to the target month’s last day at each step. This is a deterministic calendar model.",
+      "schema": {
+        "fields": [
+          {
+            "name": "start",
+            "type": "date",
+            "description": "Starting date, inclusive, 2000-01-01 through 2399-12-31.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "birthday_18",
+            "type": "date",
+            "description": "Calendar anniversary 18 years later. February 29 becomes February 28 if absent.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "elapsed_days",
+            "type": "integer",
+            "description": "Days from start to birthday_18, excluding the starting day.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "inclusive_dates",
+            "type": "integer",
+            "description": "Count of calendar dates including both endpoints.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "plus_2_months",
+            "type": "date",
+            "description": "Target date reached by adding two months to start in one step.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "two_single_months",
+            "type": "date",
+            "description": "Target date reached by adding a month twice, clamping at each step.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "gap_days",
+            "type": "integer",
+            "description": "plus_2_months minus two_single_months in days, from zero to three.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "start"
+        ]
+      },
+      "sources": [
+        {
+          "title": "KIPRI Research",
+          "path": "https://kiprihub.com/en/research/calendar-400-years"
+        }
+      ]
+    },
+    {
+      "name": "calendar-400-years",
+      "path": "calendar-400-years/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Annual summaries for a full Gregorian cycle",
+      "description": "One row per starting year, including leap-year boundaries and counts by interval length.",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Starting year from 2000 through 2399.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Number of possible starting dates in the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "feb28_mar01_elapsed",
+            "type": "integer",
+            "description": "Elapsed days from February 28 to March 1.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "feb28_mar01_inclusive",
+            "type": "integer",
+            "description": "Number of dates from February 28 to March 1 inclusive.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age18_6573",
+            "type": "integer",
+            "description": "Number of starts with an 18th anniversary 6573 days later.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age18_6574",
+            "type": "integer",
+            "description": "Number of starts with an 18th anniversary 6574 days later.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "age18_6575",
+            "type": "integer",
+            "description": "Number of starts with an 18th anniversary 6575 days later.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "gap_1",
+            "type": "integer",
+            "description": "Number of starts with gap_days equal to 1.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "gap_2",
+            "type": "integer",
+            "description": "Number of starts with gap_days equal to 2.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "gap_3",
+            "type": "integer",
+            "description": "Number of starts with gap_days equal to 3.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      },
+      "sources": [
+        {
+          "title": "KIPRI Research",
+          "path": "https://kiprihub.com/en/research/calendar-400-years"
+        }
+      ]
+    },
+    {
+      "name": "shift-patterns",
+      "path": "shift-patterns/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Rotating shift schedules and full weekends off, 2027–2056",
+      "description": "1,410 annual observations from eight simulated work patterns and 47 combinations of pattern and starting phase over 30 years. Each row counts shifts, hours, nights and entire weekends without work. Overlap includes overnight work from Friday. No employee records, holidays, daylight saving, leave or shift changes.",
+      "schema": {
+        "fields": [
+          {
+            "name": "on",
+            "type": "integer",
+            "description": "Consecutive dates with a shift start in each cycle.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "off",
+            "type": "integer",
+            "description": "Consecutive dates without a shift start. Overnight work can still overlap these dates.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nights_per_cycle",
+            "type": "integer",
+            "description": "Number of final shifts in each work block that start at 20:00 instead of 08:00.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hours_per_shift",
+            "type": "integer",
+            "description": "Nominal duration in hours of each shift.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "anchor",
+            "type": "date",
+            "description": "First work day of a reference block. Cycle extends before and after this date.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Reporting year from 2027 through 2056.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "shifts",
+            "type": "integer",
+            "description": "Number of shifts starting in the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "hours",
+            "type": "integer",
+            "description": "Total nominal hours for shifts starting in the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "nights",
+            "type": "integer",
+            "description": "Number of shifts starting at 20:00 in the year.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "free_weekends",
+            "type": "integer",
+            "description": "Number of Saturdays in the year with no work from Saturday 00:00 until Monday 00:00, excluding Monday.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "on",
+          "off",
+          "nights_per_cycle",
+          "hours_per_shift",
+          "anchor",
+          "year"
+        ]
+      },
+      "sources": [
+        {
+          "title": "KIPRI Research",
+          "path": "https://kiprihub.com/en/research/shift-patterns"
+        }
+      ]
+    },
+    {
+      "name": "ics-reminders",
+      "path": "ics-reminders/results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "iCalendar alarm offsets in khal 0.14.1 and calcurse 4.8.1",
+      "description": "Five ICS fixtures, four alarm offsets and one silent control, imported into separate Linux profiles. Rows compare raw TRIGGER strings stored by khal with two exports from calcurse and list six occurrences at the end of February in 2027–2032. No notification delivery was tested.",
+      "schema": {
+        "fields": [
+          {
+            "name": "input_trigger",
+            "type": "string",
+            "description": "Original VALARM trigger. The literal none indicates a control without VALARM.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "khal_stored",
+            "type": "string",
+            "description": "Raw trigger in the stored khal file, or none.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "calcurse_export",
+            "type": "string",
+            "description": "Raw trigger from the first calcurse export, or none.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "calcurse_export_warning_600",
+            "type": "string",
+            "description": "Raw trigger from the same appointment after setting notification.warning to 600, or none.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "dates_both",
+            "type": "string",
+            "description": "Six space-separated ISO dates listed by both clients in 2027–2032.",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": [
+          "input_trigger"
+        ]
+      },
+      "sources": [
+        {
+          "title": "KIPRI Research",
+          "path": "https://kiprihub.com/en/research/ics-reminders"
+        }
+      ]
+    }
+  ]
+}

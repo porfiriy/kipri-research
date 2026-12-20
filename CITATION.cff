@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this dataset collection and the relevant study page when using the data."
+type: dataset
+title: "KIPRI Research: Gregorian dates, rotating shifts and iCalendar alarms"
+authors:
+  - name: "KIPRI Hub"
+    website: "https://kiprihub.com/"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/porfiriy/kipri-research"
+url: "https://kiprihub.com/en/research"
+license: CC-BY-4.0
+keywords:
+  - calendar arithmetic
+  - work schedules
+  - iCalendar
+  - calendar interoperability
+  - reproducibility

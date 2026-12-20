@@ -1,0 +1,4 @@
+**/output/
+**/rerun/
+__pycache__/
+*.pyc
