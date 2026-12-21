@@ -2,3 +2,5 @@
 **/rerun/
 __pycache__/
 *.pyc
+
+/practice/answers.py

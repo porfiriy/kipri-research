@@ -2,6 +2,8 @@
 
 [По-русски](README.ru.md) · [Study pages](https://kiprihub.com/en/research) · [Data dictionary](DATA.md) · [Download v1.0.0](https://github.com/porfiriy/kipri-research/archive/refs/tags/v1.0.0.zip)
 
+[Try three Python challenges](practice/README.md) · 45 minutes, 23 checks and a teacher guide. [Start in Colab](https://colab.research.google.com/github/porfiriy/kipri-research/blob/main/practice/challenges.ipynb)
+
 Three reproducible studies of dates, work schedules and reminders. The first two compute calendar outcomes. The third records what two specific calendar clients did with the same inputs.
 
 | Question | Data | Method |

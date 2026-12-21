@@ -2,6 +2,8 @@
 
 [English](README.md) · [Описание исследований](https://kiprihub.com/research) · [Скачать версию 1.0.0](https://github.com/porfiriy/kipri-research/archive/refs/tags/v1.0.0.zip)
 
+[Три задачи на Python](practice/README.ru.md) · 45 минут, 23 проверки и руководство для преподавателя. [Начать в Colab](https://colab.research.google.com/github/porfiriy/kipri-research/blob/main/practice/challenges.ru.ipynb)
+
 В первых двух исследованиях результаты рассчитаны по заданным правилам. В третьем зафиксировано поведение двух версий программ для Linux. Личные календари пользователей не использовались.
 
 ## Что можно проверить
