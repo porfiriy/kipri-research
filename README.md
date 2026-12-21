@@ -20,6 +20,12 @@ Cite the individual dataset you used. Each DOI identifies version 1.0.0.
 | [Rotating shifts](https://kiprihub.com/en/research/shift-patterns) | [10.5281/zenodo.25482608](https://doi.org/10.5281/zenodo.25482608) |
 | [iCalendar imports](https://kiprihub.com/en/research/ics-reminders) | [10.5281/zenodo.25482668](https://doi.org/10.5281/zenodo.25482668) |
 
+## 7,826 shifts each. Who gets the weekend off?
+
+Move a five-day work block from Sunday to Monday. Change the year range or try night shifts, then check month arithmetic and iCalendar alarms.
+
+[See the worked examples](calendar-lab.ipynb) · [Run in Google Colab](https://colab.research.google.com/github/porfiriy/kipri-research/blob/main/calendar-lab.ipynb)
+
 ## Try a check in Python
 
 A job starts on January 31, 2027. If a missing day shifts to the last available date, a single two-month step lands on March 31. Two one-month steps land on March 28. Run this from the repository root to find all such differences.
