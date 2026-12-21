@@ -10,6 +10,16 @@ Three reproducible studies of dates, work schedules and reminders. The first two
 | Can equal working hours leave different numbers of free weekends? | [1,410 annual records](shift-patterns/results.csv) | [Eight simulated schedules, 2027–2056](https://kiprihub.com/en/research/shift-patterns) |
 | Does an alarm offset survive calendar import? | [Five results](ics-reminders/results.csv) · [ICS inputs](ics-reminders/inputs) | [khal and calcurse on Linux](https://kiprihub.com/en/research/ics-reminders) |
 
+## Dataset DOIs
+
+Cite the individual dataset you used. Each DOI identifies version 1.0.0.
+
+| Dataset | DOI · Zenodo |
+| --- | --- |
+| [Calendar arithmetic](https://kiprihub.com/en/research/calendar-400-years) | [10.5281/zenodo.25482588](https://doi.org/10.5281/zenodo.25482588) |
+| [Rotating shifts](https://kiprihub.com/en/research/shift-patterns) | [10.5281/zenodo.25482608](https://doi.org/10.5281/zenodo.25482608) |
+| [iCalendar imports](https://kiprihub.com/en/research/ics-reminders) | [10.5281/zenodo.25482668](https://doi.org/10.5281/zenodo.25482668) |
+
 ## Try a check in Python
 
 A job starts on January 31, 2027. If a missing day shifts to the last available date, a single two-month step lands on March 31. Two one-month steps land on March 28. Run this from the repository root to find all such differences.

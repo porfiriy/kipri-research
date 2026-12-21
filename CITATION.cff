@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite this dataset collection and the relevant study page when using the data."
+message: "Cite the dataset DOI listed in the README and references for each study used."
 type: dataset
 title: "KIPRI Research: Gregorian dates, rotating shifts and iCalendar alarms"
 authors:
@@ -16,3 +16,25 @@ keywords:
   - iCalendar
   - calendar interoperability
   - reproducibility
+references:
+  - type: data
+    title: "Gregorian calendar arithmetic across 146,097 starting dates, 2000–2399"
+    authors:
+      - name: "KIPRI Hub"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25482588"
+  - type: data
+    title: "Rotating shift schedules and full weekends off, 2027–2056"
+    authors:
+      - name: "KIPRI Hub"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25482608"
+  - type: data
+    title: "iCalendar alarm offsets after import in khal 0.14.1 and export from calcurse 4.8.1"
+    authors:
+      - name: "KIPRI Hub"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.25482668"
