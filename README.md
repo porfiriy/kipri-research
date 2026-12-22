@@ -12,6 +12,14 @@ Three reproducible studies of dates, work schedules and reminders. The first two
 | Can equal working hours leave different numbers of free weekends? | [1,410 annual records](shift-patterns/results.csv) | [Eight simulated schedules, 2027–2056](https://kiprihub.com/en/research/shift-patterns) |
 | Does an alarm offset survive calendar import? | [Five results](ics-reminders/results.csv) · [ICS inputs](ics-reminders/inputs) | [khal and calcurse on Linux](https://kiprihub.com/en/research/ics-reminders) |
 
+## Which shifts leave both weekend days free?
+
+With a January 1, 2027 start, day rotations of 2/2, 3/3 and 4/4 yield 391, 522 and 588 full weekends off in 30 years. In 2027, replacing the second day shift in 2/2 with a night shift cuts the count from 13 to zero.
+
+[<img src="https://kiprihub.com/research/shift-patterns/weekends-en.png" alt="Day shifts" width="310">](https://kiprihub.com/research/shift-patterns/weekends-en.png) [<img src="https://kiprihub.com/research/shift-patterns/nights-en.png" alt="Day and night shifts" width="310">](https://kiprihub.com/research/shift-patterns/nights-en.png)
+
+[Try a different start date](https://kiprihub.com/en/research/shift-patterns#compare) · [PDF · A4](https://kiprihub.com/research/shift-patterns/shifts-en.pdf) · [CSV](shift-patterns/results.csv) · [DOI 10.5281/zenodo.25482608](https://doi.org/10.5281/zenodo.25482608)
+
 ## Dataset DOIs
 
 Cite the individual dataset you used. Each DOI identifies version 1.0.0.

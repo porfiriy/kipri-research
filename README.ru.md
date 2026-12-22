@@ -12,6 +12,14 @@
 - [Смены и выходные](https://kiprihub.com/research/shift-patterns). При старте 1 января 2027 года дневные графики 2/2, 3/3 и 4/4 за 30 лет дают по 5 480 смен. Полностью свободных пар суббота–воскресенье получается 391, 522 и 588 соответственно. [Таблица по годам](shift-patterns/results.csv)
 - [Импорт напоминаний](https://kiprihub.com/research/ics-reminders). В пяти файлах даты совпали, но четыре разных интервала при экспорте из calcurse 4.8.1 дали одну строку TRIGGER. Проверялись поля файлов. Фактическое время доставки уведомлений не измерялось. [Исходные файлы](ics-reminders/inputs) · [Результаты](ics-reminders/results.csv)
 
+## Как смены меняют выходные
+
+За 30 лет при старте 1 января 2027 года дневные графики 2/2, 3/3 и 4/4 дают 391, 522 и 588 полных уикендов. В 2027 году замена второй дневной смены на ночную при графике 2/2 сокращает число полных уикендов с 13 до 0.
+
+[<img src="https://kiprihub.com/research/shift-patterns/weekends-ru.png" alt="Дневные смены" width="310">](https://kiprihub.com/research/shift-patterns/weekends-ru.png) [<img src="https://kiprihub.com/research/shift-patterns/nights-ru.png" alt="Дневные и ночные" width="310">](https://kiprihub.com/research/shift-patterns/nights-ru.png)
+
+[Проверить свою дату](https://kiprihub.com/research/shift-patterns#compare) · [PDF · A4](https://kiprihub.com/research/shift-patterns/shifts-ru.pdf) · [CSV](shift-patterns/results.csv) · [DOI 10.5281/zenodo.25482608](https://doi.org/10.5281/zenodo.25482608)
+
 ## По 7 826 смен. У кого свободны выходные?
 
 Сдвиньте начало рабочей недели с воскресенья на понедельник. Меняйте годы и ночные смены, затем проверьте расчёт месяцев и экспорт напоминаний.
